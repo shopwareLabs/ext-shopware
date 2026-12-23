@@ -1,13 +1,19 @@
 #!/bin/bash
 set -e
 
-VERSIONS=("8.1" "8.2" "8.3")
+VERSIONS=("8.1" "8.2" "8.3" "8.4" "8.5" "8.6")
 ARCHS=("gnu" "musl")
 
 mkdir -p output
 
 for version in "${VERSIONS[@]}"; do
     for arch in "${ARCHS[@]}"; do
+        # php images for 8.5+ are no longer published for bullseye
+        case "$version" in
+            8.1|8.2|8.3|8.4) debian=bullseye ;;
+            *) debian=bookworm ;;
+        esac
+
         echo "Building for PHP $version ($arch)..."
         
         # Build the image and export the artifact
@@ -15,6 +21,7 @@ for version in "${VERSIONS[@]}"; do
         DOCKER_BUILDKIT=1 docker build \
             --file Dockerfile.$arch \
             --build-arg PHP_VERSION=$version \
+            --build-arg DEBIAN_RELEASE=$debian \
             --output type=local,dest=output/$version/$arch \
             .
             

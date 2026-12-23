@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
         type: ["gnu", "musl"]
         arch: ["x86_64", "aarch64"]
         include:
@@ -25,7 +25,7 @@ jobs:
             runner: ubuntu-24.04-arm
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Docker setup isn't strictly necessary for native builds but good practice
       # If using native runners, docker works out of the box.
@@ -34,7 +34,12 @@ jobs:
         run: |
           ARGS="--build-arg PHP_VERSION=${{ matrix.php-version }}"
           if [ "${{ matrix.type }}" = "gnu" ]; then
-            ARGS="$ARGS --build-arg DEBIAN_RELEASE=bullseye"
+            # php images for 8.5+ are no longer published for bullseye
+            case "${{ matrix.php-version }}" in
+              8.1|8.2|8.3|8.4) DEBIAN_RELEASE=bullseye ;;
+              *) DEBIAN_RELEASE=bookworm ;;
+            esac
+            ARGS="$ARGS --build-arg DEBIAN_RELEASE=$DEBIAN_RELEASE"
           fi
           
           docker build \
@@ -48,7 +53,7 @@ jobs:
           mv output/libext_shopware.so output/shopware-php-${{ matrix.php-version }}-${{ matrix.type }}-${{ matrix.arch }}.so
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shopware-php-${{ matrix.php-version }}-${{ matrix.type }}-${{ matrix.arch }}.so
           path: output/shopware-php-${{ matrix.php-version }}-${{ matrix.type }}-${{ matrix.arch }}.so
@@ -66,10 +71,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ["8.1", "8.2", "8.3", "8.4"]
+        php-version: ["8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Dependencies
         run: brew install pkg-config
@@ -92,7 +97,7 @@ jobs:
           mv target/release/libext_shopware.dylib output/shopware-php-${{ matrix.php-version }}-darwin-arm64.so
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: shopware-php-${{ matrix.php-version }}-darwin-arm64.so
           path: output/shopware-php-${{ matrix.php-version }}-darwin-arm64.so
