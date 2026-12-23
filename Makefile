@@ -25,6 +25,3 @@ test: build
 
 test-debug: build-debug
 	php -dextension=target/debug/libext_shopware.so vendor/bin/phpunit
-
-bench: build
-	./vendor/bin/phpbench run benchmarks/ --report=default

@@ -75,7 +75,7 @@ impl LightningCSS {
     /// Returns minified CSS string
     pub fn minify(&self, css: &str) -> PhpResult<String> {
         let mut stylesheet = StyleSheet::parse(css, ParserOptions::default())
-            .map_err(|e| PhpException::default(format!("CSS parse error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS parse error: {:?}", e)))?;
 
         let minify_options = MinifyOptions {
             targets: self.targets.clone(),
@@ -84,7 +84,7 @@ impl LightningCSS {
 
         stylesheet
             .minify(minify_options)
-            .map_err(|e| PhpException::default(format!("CSS minify error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS minify error: {:?}", e)))?;
 
         let printer_options = PrinterOptions {
             minify: true,
@@ -94,7 +94,7 @@ impl LightningCSS {
 
         let result = stylesheet
             .to_css(printer_options)
-            .map_err(|e| PhpException::default(format!("CSS print error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS print error: {:?}", e)))?;
 
         Ok(result.code)
     }
@@ -104,7 +104,7 @@ impl LightningCSS {
     /// Adds vendor prefixes and transforms modern syntax for older browsers
     pub fn transform(&self, css: &str) -> PhpResult<String> {
         let mut stylesheet = StyleSheet::parse(css, ParserOptions::default())
-            .map_err(|e| PhpException::default(format!("CSS parse error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS parse error: {:?}", e)))?;
 
         let minify_options = MinifyOptions {
             targets: self.targets.clone(),
@@ -113,7 +113,7 @@ impl LightningCSS {
 
         stylesheet
             .minify(minify_options)
-            .map_err(|e| PhpException::default(format!("CSS transform error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS transform error: {:?}", e)))?;
 
         let printer_options = PrinterOptions {
             minify: false,
@@ -123,7 +123,7 @@ impl LightningCSS {
 
         let result = stylesheet
             .to_css(printer_options)
-            .map_err(|e| PhpException::default(format!("CSS print error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS print error: {:?}", e)))?;
 
         Ok(result.code)
     }
@@ -131,7 +131,7 @@ impl LightningCSS {
     /// Parse and pretty-print CSS (formats the CSS)
     pub fn format(&self, css: &str) -> PhpResult<String> {
         let stylesheet = StyleSheet::parse(css, ParserOptions::default())
-            .map_err(|e| PhpException::default(format!("CSS parse error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS parse error: {:?}", e)))?;
 
         let printer_options = PrinterOptions {
             minify: false,
@@ -140,7 +140,7 @@ impl LightningCSS {
 
         let result = stylesheet
             .to_css(printer_options)
-            .map_err(|e| PhpException::default(format!("CSS print error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS print error: {:?}", e)))?;
 
         Ok(result.code)
     }
@@ -150,7 +150,7 @@ impl LightningCSS {
     /// Returns true if CSS is valid, throws exception with details if invalid
     pub fn validate(&self, css: &str) -> PhpResult<bool> {
         StyleSheet::parse(css, ParserOptions::default())
-            .map_err(|e| PhpException::default(format!("CSS validation error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS validation error: {:?}", e)))?;
 
         Ok(true)
     }
@@ -160,7 +160,7 @@ impl LightningCSS {
     /// Returns an array with information about the stylesheet
     pub fn analyze(&self, css: &str) -> PhpResult<Zval> {
         let stylesheet = StyleSheet::parse(css, ParserOptions::default())
-            .map_err(|e| PhpException::default(format!("CSS parse error: {:?}", e)))?;
+            .map_err(|e| PhpException::from_message(format!("CSS parse error: {:?}", e)))?;
 
         let mut arr = ext_php_rs::types::ZendHashTable::new();
         let _ = arr.insert("rules_count", stylesheet.rules.0.len() as i64);

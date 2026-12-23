@@ -4,6 +4,13 @@ ARG DEBIAN_RELEASE=bullseye
 
 FROM php:${PHP_VERSION}-cli-${DEBIAN_RELEASE} AS builder
 
+# Debian 11 (bullseye) is EOL and its packages moved to archive.debian.org.
+# We keep building on it to stay compatible with older glibc versions.
+RUN if grep -q bullseye /etc/os-release; then \
+        sed -i 's|deb.debian.org|archive.debian.org|' /etc/apt/sources.list && \
+        echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive; \
+    fi
+
 # Install build dependencies
 # clang/llvm is required for bindgen
 RUN apt-get update && apt-get install -y \
