@@ -3,6 +3,7 @@
 A high-performance PHP extension written in Rust, providing bindings for:
 
 - **LightningCSS** - Fast CSS parser, transformer, and minifier
+- **[Sasso](https://github.com/momiji-rs/sasso)** - Fast Sass compiler, compatible with dart-sass
 
 
 ## Requirements
@@ -91,7 +92,62 @@ $css->setBrowserTargets([
 $transformed = $css->transform('.test { user-select: none; }');
 ```
 
+### Sasso - Sass Compiler
 
+Compile SCSS and Sass to CSS.
+
+```php
+use Shopware\PHPExtension\Sasso\OutputStyle;
+use Shopware\PHPExtension\Sasso\Sasso;
+use Shopware\PHPExtension\Sasso\SassoException;
+use Shopware\PHPExtension\Sasso\Syntax;
+
+// All options are optional, the compiler can be reused
+$sasso = new Sasso(
+    loadPaths: ['/app/node_modules'],
+    style: OutputStyle::Compressed,
+    sourceMap: true,
+    sourceMapIncludeSources: false,
+    quietDeps: true,
+    silenceDeprecations: ['import'],
+);
+
+// Compile a file, the syntax is detected by its extension
+$result = $sasso->compileFile('/app/theme.scss');
+
+$result->css;           // The generated CSS
+$result->sourceMap;     // The source map as JSON, or null when disabled
+$result->loadedFiles;   // All files that were read, for example to invalidate a cache
+$result->warnings;      // Formatted @warn messages and deprecation warnings
+$result->debugMessages; // Formatted @debug messages
+
+// Compile a string. Imports are resolved relative to the optional path
+$sasso->compileString('.a { .b { color: red; } }');
+$sasso->compileString(".a\n  color: red", Syntax::Sass);
+$sasso->compileString('@use "variables";', path: '/app/theme.scss');
+
+// Errors contain the position in the stylesheet
+try {
+    $sasso->compileString('.a { color: $missing; }');
+} catch (SassoException $e) {
+    $e->getMessage(); // Full message with source snippet and Sass stack trace
+    $e->sassMessage;  // "Undefined variable."
+    $e->sassLine;     // 1
+    $e->sassColumn;   // 13
+}
+```
+
+Use an importer to resolve imports yourself. It is called for URLs that are not found next to the
+current file, before the load paths are searched. It returns the path of a stylesheet, where the
+extension and the leading underscore can be omitted, or `null` to continue with the load paths.
+
+```php
+$sasso = new Sasso(
+    importer: fn (string $url, ?string $containingFile): ?string => str_starts_with($url, '~')
+        ? '/app/node_modules/' . substr($url, 1)
+        : null,
+);
+```
 
 ## License
 

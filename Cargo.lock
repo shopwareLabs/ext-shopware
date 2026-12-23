@@ -616,6 +616,7 @@ version = "0.1.0"
 dependencies = [
  "ext-php-rs",
  "lightningcss",
+ "sasso",
 ]
 
 [[package]]
@@ -1541,6 +1542,21 @@ checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
 dependencies = [
  "winapi-util",
 ]
+
+[[package]]
+name = "sasso"
+version = "0.23.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0ca79acd451db0168c0015e5ac1a5fe330ae50af977af0ff25958e2369a4258c"
+dependencies = [
+ "sasso-core",
+]
+
+[[package]]
+name = "sasso-core"
+version = "0.23.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4d96a82ae6cfbe1716de4f57628aea7b153d914ea39062174a5ff4ba65416e43"
 
 [[package]]
 name = "schannel"

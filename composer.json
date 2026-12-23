@@ -1,6 +1,6 @@
 {
     "name": "shopware/php-extension",
-    "description": "PHP bindings for LightningCSS using ext-php-rs",
+    "description": "PHP bindings for LightningCSS and Sasso using ext-php-rs",
     "type": "php-ext",
     "license": "MIT",
     "php-ext": {

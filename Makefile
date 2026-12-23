@@ -21,7 +21,7 @@ else
 endif
 
 test: build
-	php -dextension=target/release/libext_shopware.so vendor/bin/phpunit
+	SHOPWARE_EXTENSION=$(CURDIR)/target/release/libext_shopware.so php -dextension=target/release/libext_shopware.so vendor/bin/phpunit
 
 test-debug: build-debug
-	php -dextension=target/debug/libext_shopware.so vendor/bin/phpunit
+	SHOPWARE_EXTENSION=$(CURDIR)/target/debug/libext_shopware.so php -dextension=target/debug/libext_shopware.so vendor/bin/phpunit
