@@ -3,6 +3,9 @@
     "description": "PHP bindings for LightningCSS using ext-php-rs",
     "type": "php-ext",
     "license": "MIT",
+    "php-ext": {
+        "extension-name": "shopware"
+    },
     "require": {
         "php": ">=8.1"
     },

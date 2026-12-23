@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  release:
+    types: [released]
+
+permissions:
+  contents: write
+
+env:
+  BUILDER_VERSION: v0.3.0
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ github.event.release.tag_name }}
+
+jobs:
+  build:
+    name: PHP ${{ matrix.php }} (${{ matrix.target.name }})
+    runs-on: ${{ matrix.target.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.2", "8.3", "8.4", "8.5"]
+        target:
+          - { name: linux-glibc-x86_64, runner: ubuntu-latest, builder: linux_amd64, args: --libc glibc }
+          - { name: linux-glibc-arm64, runner: ubuntu-24.04-arm, builder: linux_arm64, args: --libc glibc }
+          - { name: linux-musl-x86_64, runner: ubuntu-latest, builder: linux_amd64, args: --libc musl }
+          - { name: linux-musl-arm64, runner: ubuntu-24.04-arm, builder: linux_arm64, args: --libc musl }
+          - { name: darwin-arm64, runner: macos-15, builder: darwin_arm64, args: --target-os darwin }
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        if: runner.os == 'macOS'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+
+      - name: Build
+        run: |
+          gh release download "$BUILDER_VERSION" -R shyim/php-extension-builder -p '*_${{ matrix.target.builder }}.tar.gz' -O - | tar -xz -C "$RUNNER_TEMP"
+          version="${TAG#v}"
+          "$RUNNER_TEMP/php-extension-builder" build \
+            --package-version "${version:-0.0.0-dev}" \
+            --php-version ${{ matrix.php }} \
+            --out-dir dist \
+            ${{ matrix.target.args }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: php${{ matrix.php }}-${{ matrix.target.name }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload to release
+        if: github.event_name == 'release'
+        run: gh release upload "$TAG" dist/*.zip --clobber
