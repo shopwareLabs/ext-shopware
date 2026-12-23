@@ -4,6 +4,7 @@ A high-performance PHP extension written in Rust, providing bindings for:
 
 - **LightningCSS** - Fast CSS parser, transformer, and minifier
 - **[Sasso](https://github.com/momiji-rs/sasso)** - Fast Sass compiler, compatible with dart-sass
+- **HtmlSanitizer** - Removes unsafe HTML, based on [Ammonia](https://github.com/rust-ammonia/ammonia)
 
 
 ## Requirements
@@ -148,6 +149,44 @@ $sasso = new Sasso(
         : null,
 );
 ```
+
+### HtmlSanitizer - HTML Sanitizer
+
+Remove unsafe HTML, for example from user input.
+
+```php
+use Shopware\PHPExtension\HtmlSanitizer\HtmlSanitizer;
+
+$sanitizer = new HtmlSanitizer();
+$sanitizer->sanitize('<p onclick="x()">Hi <script>y</script></p>'); // <p>Hi </p>
+
+// Own rules, for example for comments of users
+$comments = new HtmlSanitizer(
+    tags: ['p', 'br', 'b', 'i', 'a'],
+    attributes: ['a' => ['href']],
+    schemes: ['https'],
+    relative: false,
+    rel: 'nofollow ugc',
+);
+```
+
+Create it once and use it for many texts. All arguments are optional:
+
+| Argument | Meaning | Default |
+|---|---|---|
+| `tags` | Allowed tags. Others are removed, but their text stays, except for scripts and styles. `[]` leaves only text | Text, lists, tables, links and images |
+| `attributes` | Allowed attributes by tag, with `*` for all tags. `data-` and `aria-` names have to be given in full | `title`, `lang` and `dir`, and what links, images and tables need |
+| `schemes` | Allowed schemes of URLs | `http`, `https`, `mailto`, `tel` |
+| `styles` | Allowed CSS properties, the attribute `style` must be allowed too | none |
+| `relative` | Allow URLs without a scheme or host | `true` |
+| `rel` | The `rel` of all links, instead of their own | `null` |
+| `length` | Maximum length of the HTML in bytes | `1000000` |
+
+- Rules that could let scripts through, such as `script`, `svg`, `onclick` or `javascript`, throw a `ValueError`.
+- HTML that is too long, or has more than 256 elements inside of each other, throws a `LengthException`.
+- Links with a `target` always get `rel="noreferrer noopener"`.
+- An `id` or `name` is kept only once per text. Allow them, and `class`, only if the text may use those of your page.
+- The result is safe between tags, but not inside of an attribute or a script.
 
 ## License
 

@@ -195,3 +195,51 @@ namespace Shopware\PHPExtension\Sasso {
         public function compileString(string $source, Syntax $syntax = Syntax::Scss, ?string $path = null): CompileResult {}
     }
 }
+
+namespace Shopware\PHPExtension\HtmlSanitizer {
+    /**
+     * HtmlSanitizer - Removes unsafe HTML
+     *
+     * Rules can only allow elements, attributes, schemes and CSS properties that are known to be safe, so
+     * no configuration lets a script through.
+     *
+     * Example usage:
+     * ```php
+     * $sanitizer = new HtmlSanitizer();
+     * $sanitizer->sanitize('<p onclick="x()">Hi <script>y</script></p>'); // <p>Hi </p>
+     * ```
+     */
+    final class HtmlSanitizer {
+        /**
+         * Create a new sanitizer. It can be reused for any number of texts.
+         *
+         * @param list<string>|null $tags Allowed tags. The text of other tags stays, except for scripts and styles.
+         * @param array<string, list<string>>|null $attributes Allowed attributes by tag, with `*` for all tags
+         * @param list<string>|null $schemes Allowed schemes of URLs
+         * @param list<string>|null $styles Allowed CSS properties, needs the attribute `style` to be allowed too
+         * @param bool $relative Allow URLs without scheme or host
+         * @param string|null $rel The `rel` of all links, instead of their own
+         * @param int $length Maximum length of the HTML in bytes
+         *
+         * @throws \ValueError for rules that are unknown or unsafe
+         */
+        public function __construct(
+            ?array $tags = null,
+            ?array $attributes = null,
+            ?array $schemes = null,
+            ?array $styles = null,
+            bool $relative = true,
+            ?string $rel = null,
+            int $length = 1000000,
+        ) {}
+
+        /**
+         * Returns the safe part of the HTML. Bytes that are not valid UTF-8 are replaced.
+         *
+         * The result is safe between tags, but not inside of an attribute or a script.
+         *
+         * @throws \LengthException when the HTML is too long or nested too deep
+         */
+        public function sanitize(string $html): string {}
+    }
+}
