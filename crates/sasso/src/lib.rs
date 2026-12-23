@@ -1,3 +1,4 @@
+#![cfg_attr(windows, feature(abi_vectorcall))]
 // Constructor parameters are camelCase, as PHP callers use them as named arguments
 #![allow(non_snake_case)]
 
@@ -375,4 +376,14 @@ impl Sasso {
             debug_messages: messages.debug,
         })
     }
+}
+
+/// Adds the classes to the extension.
+pub fn register(module: ModuleBuilder) -> ModuleBuilder {
+    module
+        .enumeration::<OutputStyle>()
+        .enumeration::<Syntax>()
+        .class::<CompileResult>()
+        .class::<SassoException>()
+        .class::<Sasso>()
 }

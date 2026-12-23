@@ -1,17 +1,27 @@
-[package]
-name = "ext-shopware"
+[workspace]
+members = ["crates/html-sanitizer", "crates/lightningcss", "crates/sasso"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
+
+[workspace.dependencies]
+ext-php-rs = "0.17.4"
+
+[package]
+name = "ext-shopware"
+version.workspace = true
+edition.workspace = true
+publish = false
 
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
-ammonia = "4.2.6"
-ext-php-rs = "0.17.4"
-lightningcss = "1.0.0-alpha.72"
-sasso = { version = "0.23.3", default-features = false }
-
+ext-php-rs.workspace = true
+shopware-html-sanitizer = { path = "crates/html-sanitizer" }
+shopware-lightningcss = { path = "crates/lightningcss" }
+shopware-sasso = { path = "crates/sasso" }
 
 [profile.release]
 strip = "debuginfo"

@@ -188,6 +188,19 @@ Create it once and use it for many texts. All arguments are optional:
 - An `id` or `name` is kept only once per text. Allow them, and `class`, only if the text may use those of your page.
 - The result is safe between tags, but not inside of an attribute or a script.
 
+## Project Layout
+
+Every feature is a crate of its own. `src/lib.rs` only puts them together to one PHP extension.
+
+| Path | Content |
+|------|---------|
+| `crates/lightningcss` | LightningCSS bindings |
+| `crates/sasso` | Sasso bindings |
+| `crates/html-sanitizer` | HTML sanitizer |
+| `tests` | PHPUnit tests of the whole extension |
+
+A new feature needs a crate with a `register()` function, and a call of that in `src/lib.rs`.
+
 ## License
 
 MIT

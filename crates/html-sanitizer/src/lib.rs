@@ -1,3 +1,4 @@
+#![cfg_attr(windows, feature(abi_vectorcall))]
 use std::borrow::Cow;
 use std::cell::RefCell;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -283,4 +284,10 @@ fn complete_links(html: &str, rel: Option<&str>) -> Option<String> {
 
     out.push_str(rest);
     Some(out)
+}
+
+/// Adds the classes to the extension.
+pub fn register(module: ModuleBuilder) -> ModuleBuilder {
+    module
+        .class::<HtmlSanitizer>()
 }

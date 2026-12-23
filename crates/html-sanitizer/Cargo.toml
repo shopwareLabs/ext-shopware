@@ -1,0 +1,10 @@
+[package]
+name = "shopware-html-sanitizer"
+description = "Removes unsafe HTML"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+ammonia = "4.2.6"
+ext-php-rs.workspace = true

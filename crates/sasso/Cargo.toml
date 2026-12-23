@@ -1,0 +1,10 @@
+[package]
+name = "shopware-sasso"
+description = "PHP bindings for Sasso"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+ext-php-rs.workspace = true
+sasso = { version = "0.23.3", default-features = false }

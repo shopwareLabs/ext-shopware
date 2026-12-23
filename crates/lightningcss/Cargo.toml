@@ -1,0 +1,10 @@
+[package]
+name = "shopware-lightningcss"
+description = "PHP bindings for LightningCSS"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+ext-php-rs.workspace = true
+lightningcss = "1.0.0-alpha.72"

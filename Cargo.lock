@@ -648,10 +648,10 @@ checksum = "efa29f09b08e644d5dc1e76a318f758afc9dccbe92ccf84b4778e0433a78eecc"
 name = "ext-shopware"
 version = "0.1.0"
 dependencies = [
- "ammonia",
  "ext-php-rs",
- "lightningcss",
- "sasso",
+ "shopware-html-sanitizer",
+ "shopware-lightningcss",
+ "shopware-sasso",
 ]
 
 [[package]]
@@ -1934,6 +1934,30 @@ name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+
+[[package]]
+name = "shopware-html-sanitizer"
+version = "0.1.0"
+dependencies = [
+ "ammonia",
+ "ext-php-rs",
+]
+
+[[package]]
+name = "shopware-lightningcss"
+version = "0.1.0"
+dependencies = [
+ "ext-php-rs",
+ "lightningcss",
+]
+
+[[package]]
+name = "shopware-sasso"
+version = "0.1.0"
+dependencies = [
+ "ext-php-rs",
+ "sasso",
+]
 
 [[package]]
 name = "simd-abstraction"
