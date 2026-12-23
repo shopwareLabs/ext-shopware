@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/html-sanitizer", "crates/lightningcss", "crates/sasso"]
+members = ["crates/*"]
 
 [workspace.package]
 version = "0.1.0"
@@ -17,11 +17,17 @@ publish = false
 [lib]
 crate-type = ["cdylib"]
 
+[features]
+default = []
+# The Twig template engine.
+twig = ["dep:shopware-twig"]
+
 [dependencies]
 ext-php-rs.workspace = true
 shopware-html-sanitizer = { path = "crates/html-sanitizer" }
 shopware-lightningcss = { path = "crates/lightningcss" }
 shopware-sasso = { path = "crates/sasso" }
+shopware-twig = { path = "crates/twig", optional = true }
 
 [profile.release]
 strip = "debuginfo"

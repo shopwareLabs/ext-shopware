@@ -30,3 +30,6 @@ jobs:
 
       - name: Run Tests
         run: make test
+
+      - name: Run Tests with Twig
+        run: make test FEATURES=twig

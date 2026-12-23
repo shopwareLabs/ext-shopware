@@ -1,0 +1,8 @@
+[package]
+name = "shopware-twig-syntax"
+description = "Twig 3 lexer, syntax tree and parser"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]

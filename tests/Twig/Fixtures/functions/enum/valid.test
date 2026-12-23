@@ -1,0 +1,30 @@
+--TEST--
+"enum" function
+--CONDITION--
+\PHP_VERSION_ID >= 80100
+--TEMPLATE--
+{{ enum('Shopware\\PHPExtension\\Tests\\Twig\\DummyBackedEnum').FOO.value }}
+{% for c in enum('Shopware\\PHPExtension\\Tests\\Twig\\DummyBackedEnum').cases() %}
+    {{~ c.name }}: {{ c.value }}
+{% endfor %}
+{{ enum('Shopware\\PHPExtension\\Tests\\Twig\\DummyUnitEnum').BAR.name }}
+{% for c in enum('Shopware\\PHPExtension\\Tests\\Twig\\DummyUnitEnum').cases() %}
+    {{~ c.name }}
+{% endfor %}
+{% set from_variable='Shopware\\PHPExtension\\Tests\\Twig\\DummyUnitEnum' %}
+{{ enum(from_variable).BAR.name }}
+{% for c in enum(from_variable).cases() %}
+    {{~ c.name }}
+{% endfor %}
+--DATA--
+return []
+--EXPECT--
+foo
+FOO: foo
+BAR: bar
+BAR
+BAR
+BAZ
+BAR
+BAR
+BAZ

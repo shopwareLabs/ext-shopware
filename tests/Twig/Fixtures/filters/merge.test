@@ -1,0 +1,31 @@
+--TEST--
+"merge" filter
+--TEMPLATE--
+{{ items|merge({'bar': 'foo'})|join }}
+{{ items|merge({'bar': 'foo'})|keys|join }}
+{{ {'bar': 'foo'}|merge(items)|join }}
+{{ {'bar': 'foo'}|merge(items)|keys|join }}
+{{ numerics|merge([4, 5, 6])|join }}
+{{ traversable.a|merge(traversable.b)|join }}
+{% for key, value in [1]|merge(pages) %}{{ key }}:{{ value }} {% endfor %}
+--DATA--
+return [
+    'items' => ['foo' => 'bar'],
+    'numerics' => [1, 2, 3],
+    'traversable' => [
+        'a' => new \ArrayObject([0 => 1, 1 => 2, 2 => 3]),
+        'b' => new \ArrayObject(['a' => 'b'])
+    ],
+    'pages' => (static function (): \Generator {
+        yield from [2, 'x' => 3];
+        yield from [4];
+    })(),
+]
+--EXPECT--
+barfoo
+foobar
+foobar
+barfoo
+123456
+123b
+0:1 1:2 x:3 2:4 

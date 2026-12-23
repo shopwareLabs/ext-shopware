@@ -1,0 +1,8 @@
+--TEST--
+"include" function
+--TEMPLATE--
+{{ include("foo.twig") }}
+--DATA--
+return []
+--EXCEPTION--
+Shopware\PHPExtension\Twig\Error\LoaderError: Template "foo.twig" is not defined in "index.twig" at line 2.

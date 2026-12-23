@@ -1,0 +1,57 @@
+--TEST--
+"join" filter
+--TEMPLATE--
+{{ ["foo", "bar"]|join(', ') }}
+{{ foo|join(', ') }}
+{{ bar|join(', ') }}
+
+{{ ["foo", "bar"]|join(', ', ' and ') }}
+{{ foo|join(', ', ' and ') }}
+{{ bar|join(', ', ' and ') }}
+{{ ["one", "two", "three"]|join(', ', ' and ') }}
+{{ ["a", "b", "c"]|join('','-') }}
+{{ ["a", "b", "c"]|join('-','-') }}
+{{ ["a", "b", "c"]|join('-','') }}
+{{ ["hello"]|join('|','-') }}
+
+{{ {"a": "w", "b": "x", "c": "y", "d": "z"}|join }}
+{{ {"a": "w", "b": "x", "c": "y", "d": "z"}|join(',') }}
+{{ {"a": "w", "b": "x", "c": "y", "d": "z"}|join(',','-') }}
+{{ {8: "first", 2: "middle", 5: "last"}|join(', ', ' and ') }}
+{{ {8: 12}|join(', ', ' and ') }}
+{{ repeated_keys|join(', ', ' and ') }}
+
+{{ "abc"|join(',') }}
+{{ 12|join(',', ' and ') }}
+{{ null|join(',') }}
+{{ false|join(',') }}
+--DATA--
+return ['foo' => new Shopware\PHPExtension\Tests\Twig\TwigTestFoo(), 'bar' => new \ArrayObject([3, 4]), 'repeated_keys' => (static function (): \Generator {
+    yield 'same' => 'one';
+    yield 'same' => 'two';
+})()]
+--EXPECT--
+foo, bar
+1, 2
+3, 4
+
+foo and bar
+1 and 2
+3 and 4
+one, two and three
+ab-c
+a-b-c
+a-bc
+hello
+
+wxyz
+w,x,y,z
+w,x,y-z
+first, middle and last
+12
+one and two
+
+abc
+12
+
+

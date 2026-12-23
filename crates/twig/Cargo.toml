@@ -1,0 +1,10 @@
+[package]
+name = "shopware-twig"
+description = "Twig 3 engine for PHP"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+ext-php-rs.workspace = true
+syntax = { package = "shopware-twig-syntax", path = "../twig-syntax" }

@@ -652,6 +652,7 @@ dependencies = [
  "shopware-html-sanitizer",
  "shopware-lightningcss",
  "shopware-sasso",
+ "shopware-twig",
 ]
 
 [[package]]
@@ -1958,6 +1959,18 @@ dependencies = [
  "ext-php-rs",
  "sasso",
 ]
+
+[[package]]
+name = "shopware-twig"
+version = "0.1.0"
+dependencies = [
+ "ext-php-rs",
+ "shopware-twig-syntax",
+]
+
+[[package]]
+name = "shopware-twig-syntax"
+version = "0.1.0"
 
 [[package]]
 name = "simd-abstraction"
